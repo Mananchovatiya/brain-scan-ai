@@ -1,40 +1,50 @@
-# Dependencies
-node_modules/
-**/node_modules/
 
-# Build output
-dist/
-**/dist/
-
-# Local Python environments and caches
-.venv/
-**/.venv/
-__pycache__/
-**/__pycache__/
-*.py[cod]
-.pytest_cache/
-.mypy_cache/
-
-# Local environment files; keep safe examples tracked
+# Environment variables and secrets
 .env
 .env.*
 !.env.example
-**/.env
-**/.env.*
-!**/.env.example
 
-# Model artifacts and generated training output
+# Node dependencies
+node_modules/
+
+# Build output
+dist/
+build/
+coverage/
+
+# Python virtual environments
+.venv/
+venv/
+env/
+
+# Python cache
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Machine learning model files
 *.keras
 *.h5
 *.hdf5
-*.weights
-ai-service/logs/
-ai-service/outputs/
-ai-service/tmp/
+*.pth
+*.pt
+*.onnx
 
-# Logs and OS/editor files
+# Jupyter checkpoints
+.ipynb_checkpoints/
+
+# Logs
 *.log
 npm-debug.log*
+
+# Operating system
 .DS_Store
-.idea/
+Thumbs.db
+
+# IDE
 .vscode/
+.idea/
+
+# Temporary files
+*.tmp
+*.bak
