@@ -8,12 +8,9 @@ BrainScan AI is a doctor-centric web application for managing patient records, u
 
 Final-year project, Department of Information Technology, Sarvajanik College of Engineering and Technology, Sarvajanik University (2026-27).
 
-<!--
-SCREENSHOTS: add your images to docs/screenshots/ and uncomment these lines.
 
 ![Doctor dashboard](docs/screenshots/dashboard.png)
 ![AI analysis with Grad-CAM](docs/screenshots/ai-analysis.png)
--->
 
 ## Features
 
@@ -149,18 +146,18 @@ In MongoDB Atlas, add your current IP under **Network Access** and make sure the
 
 ### 3. Add the model and config files
 
-The model file (`*.keras`) is not stored in Git because of its size. Get the final fine-tuned ResNet50 model from the project team: **[add your private download link here]**, and place it at:
+The model file (`*.keras`) is not stored in Git because of its size. Get the final fine-tuned ResNet50 model from the project team: **https://drive.google.com/file/d/111DAJ5Omx3Wpi8XwdepDeUB7wkTBspvX/view?usp=sharing**, and place it at:
 
 ```text
-ai-service/models/final_brain_tumor_model.keras
+ai-service/models/ResNet50_Fine_Tuned.keras
 ```
 
 Create the folder first if it does not exist (`mkdir -p ai-service/models`). These config files must be from the same model run:
 
 ```text
-ai-service/config/class_names.json
-ai-service/config/preprocessing_config.json
-ai-service/gradcam/gradcam_config.json
+ai-service/config/resnet50_class_names.json
+ai-service/config/resnet50_preprocessing_config.json
+ai-service/gradcam/resnet50_gradcam_config.json
 ```
 
 If your model file has a different name or location, change `MODEL_PATH` in `ai-service/.env`. The preprocessing config must match what the model was trained with, and the Grad-CAM config must name a convolutional layer that exists in the loaded model.
