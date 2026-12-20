@@ -300,9 +300,6 @@ If `AI_SERVICE_URL` is not set, Express returns one clearly marked mock response
 - Dataset B is not confirmed patient-level external validation.
 - Grad-CAM highlights influential regions; it is not a tumor segmentation or proof of diagnosis.
 - PNG and JPG only; DICOM ingestion and de-identification are not implemented.
-- Doctor approval, email verification and password reset are not implemented.
-- The preprocessing and Grad-CAM layer used by the service must match the final model checkpoint. Verify this after replacing the model.
-- A formal security and privacy review is required before any use with real patient data.
 
 ## Future scope
 
@@ -310,25 +307,13 @@ If `AI_SERVICE_URL` is not set, Express returns one clearly marked mock response
 - Patient-level splits and stronger near-duplicate detection
 - Repeat experiments over multiple seeds (mean and standard deviation)
 - Vision Transformer and Swin Transformer comparison
-- Doctor approval, email verification and secure password reset
 - DICOM support with de-identification
 - Clinical evaluation with medical professionals
-
-## Team
-
-- Neel Mandanka
-- Manan Chovatiya
-- Deep Davra
-- Nency Khunt
-- Dhruvi Khunt
-
-Mentor: Prof. Dhaval Rana, Assistant Professor, Department of Artificial Intelligence and Data Science.
 
 ## Datasets and acknowledgements
 
 - Brain Tumor MRI Dataset, M. Nickparvar, Kaggle
 - BRISC 2025: A. Fateh et al., *BRISC: Annotated Dataset for Brain Tumor Segmentation and Classification*, Scientific Data, 2026
-- ResNet50, DenseNet121, EfficientNet and Grad-CAM research papers (see the project report)
 
 ## Disclaimer
 

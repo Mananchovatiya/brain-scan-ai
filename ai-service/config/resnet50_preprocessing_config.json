@@ -1,6 +1,6 @@
 {
     "model_name": "ResNet50_Brain_Tumor",
-    "model_file": "resnet50_dataset_a.keras",
+    "model_file": "ResNet50_Fine_Tuned.keras",
     "framework": "tensorflow/keras",
     "trained_with_tensorflow": "2.20.0",
     "input": {
