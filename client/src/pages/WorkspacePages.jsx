@@ -99,21 +99,13 @@ export function AdminAudit() { return <AdminData path="/audit-logs" keyName="ent
 
 export function ModelInsights() {
   const { data, error, loading } = useLoad("/admin/overview", "overview");
-  const [aiStatus, setAiStatus] = useState(null);
-  useEffect(() => {
-    let active = true;
-    request("/ai/status").then((result) => { if (active) setAiStatus(result); }).catch(() => { if (active) setAiStatus({ configured: false, connected: false, loaded: false }); });
-    return () => { active = false; };
-  }, []);
   const classMetrics = [
-    ["Glioma", "96.08%", "73.50%", "83.29%"],
-    ["Meningioma", "82.37%", "92.25%", "87.03%"],
-    ["No tumor", "92.36%", "99.75%", "95.91%"],
-    ["Pituitary", "94.93%", "98.25%", "96.56%"],
+    ["Glioma", "86.36%", "76.00%", "80.85%"],
+    ["Meningioma", "82.83%", "74.75%", "78.58%"],
+    ["No tumor", "89.21%", "99.25%", "93.96%"],
+    ["Pituitary", "89.37%", "98.75%", "93.82%"],
   ];
-  const serviceReady = aiStatus?.connected && aiStatus?.loaded;
-  const serviceLabel = !aiStatus ? "Checking AI service" : serviceReady ? `${aiStatus.modelName || "AI model"} ready` : aiStatus.configured ? "AI service unavailable" : "Mock mode · service not configured";
-  return <div className="space-y-5"><Alert>{error}</Alert><section className="rounded-2xl border border-line bg-white p-5 shadow-sm sm:p-6"><span className="text-[10px] font-bold uppercase tracking-[.14em] text-primary">Selected model · test evaluation</span><h2 className="mt-2 text-xl font-semibold text-ink">DenseNet121 fine-tuned</h2><p className="mt-2 max-w-2xl text-sm leading-6 text-muted">Live service: <span className={`font-semibold ${serviceReady ? "text-primary" : "text-danger"}`}>{serviceLabel}</span></p><p className="mt-2 max-w-2xl text-sm leading-6 text-muted">Evaluation values copied from the supplied classification report and confusion matrix. Confirm the test split and checkpoint provenance with the AIML team before using these metrics in a formal presentation.</p><div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4"><Metric title="Accuracy" value="90.94%" note="1,455 / 1,600 test images" /><Metric title="Macro precision" value="91.43%" note="Four-class average" /><Metric title="Macro recall" value="90.94%" note="Four-class average" /><Metric title="Macro F1 score" value="90.70%" note="Four-class average" /></div></section><section className="space-y-3"><div><h2 className="text-lg font-semibold text-ink">Per-class evaluation</h2><p className="text-sm text-muted">Precision, recall, and F1 from the supplied DenseNet121 fine-tuned report.</p></div><DataTable headings={["Class", "Precision", "Recall", "F1 score"]} rows={classMetrics.map(([label, precision, recall, f1]) => ({ key: label, cells: [label, precision, recall, f1] }))} /></section><section className="rounded-2xl border border-line bg-soft p-5"><h2 className="font-semibold text-deep">Clinical safety</h2><p className="mt-2 text-sm leading-6 text-deep">These are research evaluation metrics, not a guarantee of clinical performance. AI outputs assist clinician review and must not be treated as a diagnosis.</p><p className="mt-2 text-xs text-deep">Stored MRI scans: {loading ? "Loading..." : data?.scans ?? 0} · Awaiting analysis/review: {loading ? "Loading..." : data?.pendingScans ?? 0}</p></section></div>;
+  return <div className="space-y-5"><Alert>{error}</Alert><section className="rounded-2xl border border-line bg-white p-5 shadow-sm sm:p-6"><span className="text-[10px] font-bold uppercase tracking-[.14em] text-primary">Selected model · test evaluation</span><h2 className="mt-2 text-xl font-semibold text-ink">ResNet50 transfer model</h2><p className="mt-2 max-w-2xl text-sm leading-6 text-muted">Values reported in the supplied ResNet50 notebook for Dataset A’s official test split. Verify the deployed checkpoint matches before using these metrics formally.</p><div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4"><Metric title="Accuracy" value="87.19%" note="Dataset A official test set · 1,600 images" /><Metric title="Macro precision" value="86.94%" note="Four-class average" /><Metric title="Macro recall" value="87.19%" note="Four-class average" /><Metric title="Macro F1 score" value="86.81%" note="Four-class average" /></div></section><section className="space-y-3"><div><h2 className="text-lg font-semibold text-ink">Per-class evaluation</h2><p className="text-sm text-muted">Precision, recall, and F1 from the supplied ResNet50 transfer model report.</p></div><DataTable headings={["Class", "Precision", "Recall", "F1 score"]} rows={classMetrics.map(([label, precision, recall, f1]) => ({ key: label, cells: [label, precision, recall, f1] }))} /></section><section className="rounded-2xl border border-line bg-soft p-5"><h2 className="font-semibold text-deep">Clinical safety</h2><p className="mt-2 text-sm leading-6 text-deep">These are research evaluation metrics, not a guarantee of clinical performance. AI outputs assist clinician review and must not be treated as a diagnosis.</p><p className="mt-2 text-xs text-deep">Stored MRI scans: {loading ? "Loading..." : data?.scans ?? 0} · Awaiting analysis/review: {loading ? "Loading..." : data?.pendingScans ?? 0}</p></section></div>;
 }
 
 export function AccountSettings() {

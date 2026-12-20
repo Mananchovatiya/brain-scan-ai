@@ -42,6 +42,14 @@ function gatewayError(message) {
   return error;
 }
 
+function safeErrorDetail(value) {
+  if (typeof value !== "string") return "unavailable";
+  return value
+    .replace(/https?:\/\/\S+/gi, "[URL]")
+    .replace(/(bearer\s+)\S+/gi, "$1[REDACTED]")
+    .slice(0, 300);
+}
+
 export async function analyzeScan(input) {
   const endpoint = process.env.AI_SERVICE_URL;
   if (!endpoint) return mockAnalysis();
@@ -61,7 +69,17 @@ export async function analyzeScan(input) {
     throw gatewayError("AI service could not be reached");
   }
 
-  if (!response.ok) throw gatewayError("AI service returned an unsuccessful response");
+  if (!response.ok) {
+    let detail = "unavailable";
+    try {
+      const body = await response.json();
+      detail = safeErrorDetail(body?.detail ?? body?.error);
+    } catch {
+      // Non-JSON error bodies are intentionally not logged.
+    }
+    console.error("AI service request failed", { status: response.status, detail });
+    throw gatewayError("AI service returned an unsuccessful response");
+  }
 
   let payload;
   try {

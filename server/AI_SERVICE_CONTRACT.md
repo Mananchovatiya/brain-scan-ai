@@ -38,9 +38,9 @@ Return JSON matching this structure. Confidence and class probabilities are frac
 
 The gateway validates the response with Zod and adds `source: "fastapi"`, `isMock: false`, and `mockDisclaimer: null`. Timeout, network failure, non-2xx response, invalid JSON, or schema mismatch returns an error; a configured service failure never silently falls back to mock data.
 
-## Running the selected DenseNet service
+## Running the selected ResNet50 service
 
-The selected artifact is `ai-service/models/final_brain_tumor_model.keras`. Runtime settings and commands are documented in `ai-service/README.md`. Use the same `AI_SERVICE_API_KEY` in both service environment files.
+The selected artifact is `ai-service/models/ResNet50_Fine_Tuned.keras`. Runtime settings and commands are documented in `ai-service/README.md`. Use the same `AI_SERVICE_API_KEY` in both service environment files.
 
 ## Manual smoke test
 

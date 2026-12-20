@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { BrowserRouter, Link, Navigate, NavLink, Outlet, Route, Routes, useLocation } from "react-router-dom";
 import { AuthProvider, useAuth } from "./auth/AuthContext.jsx";
 import { BrainMark } from "./components/Brand.jsx";
@@ -6,7 +6,6 @@ import { ToastProvider, useToast } from "./components/Toast.jsx";
 import { AuthPage, RecoveryPage } from "./pages/AuthPages.jsx";
 import { AccountSettings, AdminAudit, AdminDoctors, AdminHome, AdminPatients, AdminReports, AdminScans, ModelInsights } from "./pages/WorkspacePages.jsx";
 import { DoctorHome, PatientWorkspace, ReportWorkspace, ScanWorkspace } from "./pages/DoctorScreens.jsx";
-import { request } from "./api/http.js";
 
 function LoadingScreen() {
   return <main className="grid min-h-screen place-content-center justify-items-center gap-3 bg-page text-sm text-muted" aria-live="polite"><span className="grid size-10 place-items-center rounded-xl bg-soft text-primary"><BrainMark /></span><span>Loading secure workspace...</span></main>;
@@ -65,28 +64,17 @@ function WorkspaceLayout({ children }) {
   const { user } = useAuth();
   const location = useLocation();
   const [mobileNav, setMobileNav] = useState(false);
-  const [aiStatus, setAiStatus] = useState(null);
   const navigation = user.role === "admin" ? adminNavigation : doctorNavigation;
 
-  useEffect(() => {
-    let active = true;
-    const refreshStatus = () => request("/ai/status").then((result) => { if (active) setAiStatus(result); }).catch(() => { if (active) setAiStatus({ configured: false, connected: false, loaded: false }); });
-    refreshStatus();
-    const interval = window.setInterval(refreshStatus, 30000);
-    return () => { active = false; window.clearInterval(interval); };
-  }, []);
-
-  const aiLabel = !aiStatus ? "Checking AI service" : !aiStatus.configured ? "AI model configured · mock mode" : aiStatus.connected && aiStatus.loaded ? `${aiStatus.modelName || "AI model"} ready` : "AI service unavailable";
-  const aiClass = aiStatus?.connected && aiStatus?.loaded ? "service-ready" : "service-offline";
   return <div className="app-shell">
     <aside className={`sidebar ${mobileNav ? "sidebar-open" : ""}`}>
       <div className="brand"><span className="brand-mark"><BrainMark /></span><span>brain<span className="brand-light">scan</span><i>AI</i></span><button className="close-nav" onClick={() => setMobileNav(false)} aria-label="Close navigation">×</button></div>
       <div className="clinic-switch"><span className="clinic-avatar">{(user.clinic || "My clinic").split(/\s+/).map((word) => word[0]).slice(0, 2).join("").toUpperCase()}</span><span className="clinic-copy"><b>{user.clinic || "My clinic"}</b><small>{user.specialization || (user.role === "admin" ? "Administration" : "Clinician workspace")}</small></span></div>
       <div className="side-scroll"><p className="nav-label">{user.role === "admin" ? "Manage" : "Workspace"}</p><nav aria-label={user.role === "admin" ? "Administration" : "Doctor workspace"}>{navigation.map(([label, to, exact]) => <NavLink key={to} end={exact} to={to} onClick={() => setMobileNav(false)} className={({ isActive }) => `nav-link ${isActive ? "selected" : ""}`}><NavIcon label={label} /><span>{label}</span></NavLink>)}</nav></div>
-      <div className="sidebar-bottom"><div className="usage-card"><div className="usage-title"><span>AI analyses</span><span>—</span></div><div className="usage-track"><span /></div><small>AI processing is not connected</small><button onClick={() => setMobileNav(false)}>Service status <span aria-hidden="true">→</span></button></div><div className="profile"><span className="doctor-avatar">{user.name.split(/\s+/).map((word) => word[0]).slice(0, 2).join("").toUpperCase()}</span><span className="doctor-copy"><b>{user.name}</b><small>{user.role === "admin" ? "Administrator" : user.specialization || "Clinician"}</small></span><SignOutButton /></div></div>
+      <div className="sidebar-bottom"><div className="profile"><span className="doctor-avatar">{user.name.split(/\s+/).map((word) => word[0]).slice(0, 2).join("").toUpperCase()}</span><span className="doctor-copy"><b>{user.name}</b><small>{user.role === "admin" ? "Administrator" : user.specialization || "Clinician"}</small></span><SignOutButton /></div></div>
     </aside>
     {mobileNav && <button className="nav-scrim" aria-label="Close navigation" onClick={() => setMobileNav(false)} />}
-    <main className="main-area"><header className="topbar"><button className="mobile-menu" aria-label="Open navigation" onClick={() => setMobileNav(true)}><span /><span /><span /></button><div className="breadcrumbs"><span>Workspace</span><span aria-hidden="true">/</span><b>{navigation.find(([, to, exact]) => exact ? location.pathname === to : location.pathname.startsWith(to))?.[0] || "Account settings"}</b></div><div className="top-actions"><div className={`system-status ${aiClass}`}><span />{aiLabel}</div><span className="top-divider" /><span className="help-button">{user.name}</span></div></header><div className="page-content"><div className="workspace-view">{children}</div><footer className="disclaimer">BrainScan AI is an academic decision-support prototype and is not a substitute for professional medical judgment.</footer></div></main>
+    <main className="main-area"><header className="topbar"><button className="mobile-menu" aria-label="Open navigation" onClick={() => setMobileNav(true)}><span /><span /><span /></button><div className="breadcrumbs"><span>Workspace</span><span aria-hidden="true">/</span><b>{navigation.find(([, to, exact]) => exact ? location.pathname === to : location.pathname.startsWith(to))?.[0] || "Account settings"}</b></div><div className="top-actions"><span className="help-button">{user.name}</span></div></header><div className="page-content"><div className="workspace-view">{children}</div><footer className="disclaimer">BrainScan AI is an academic decision-support prototype and is not a substitute for professional medical judgment.</footer></div></main>
   </div>;
 }
 
